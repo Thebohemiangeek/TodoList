@@ -1,92 +1,96 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>To-Do-List</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Todo List · Citron Red</title>
+    <meta name="description" content="A fast, accessible, offline-capable todo list built with zero frameworks: TypeScript and the DOM." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script src="/theme.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#new-title">Skip to new task</a>
 
-  <nav class="navbar navbar-inverse navbar-fixed-top">
-    <div class="container">
-      <div class="navbar-header">
-        <a class="navbar-brand" href="/">ToDo List</a>
-      </div>
-    </div>
-  </nav>
-
-  <div class="container">
-
-    <div class="content-area row">
-      <div class="col-md-2 col-xs-2 col-lg-2 col-sm-2"></div>
-
-      <div class="col-md-8 col-xs-8 col-lg-8 col-sm-8">
-        <h2>ToDo List</h2>
-
-        <div class="row input-area">
-          <div class="col-md-1"></div>
-          <div class="form-group col-md-9">
-            <input type="text" placeholder="New Task" class="form-control" id="addTask">
-          </div>
-          <div class="form-group col-md-1">
-            <button class="btn btn-primary" onclick="toDo.addTaskClick()">Add</button>
-          </div>
-          <div class="col-md-1"></div>
+    <header class="masthead">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="28" height="28" rx="9" fill="currentColor" />
+          <path d="M9.5 16.5l4.5 4.5 8.5-9.5" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <h1>Todo List</h1>
+          <p class="tagline">Zero frameworks. Just TypeScript and the DOM.</p>
         </div>
+      </div>
+      <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Switch to dark theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.6A8 8 0 0 1 9.4 4a8 8 0 1 0 10.6 10.6z" /></svg>
+      </button>
+    </header>
 
-        <ul class="list-group" id="taskList">
-          <li class="list-group-item checkbox">
-            <div class="row">
-              <div class="col-md-1 col-xs-1 col-lg-1 col-sm-1 checkbox">
-                <label><input type="checkbox" value="" class="" checked></label>
-              </div>
-              <div class="col-md-10 col-xs-10 col-lg-10 col-sm-10 task-text complete">
-                First item
-              </div>
-              <div class="col-md-1 col-xs-1 col-lg-1 col-sm-1 delete-icon-area">
-                <a class="" href="/"><i class="delete-icon glyphicon glyphicon-trash"></i></a>
-              </div>
-            </div>
-          </li>
-          <li class="list-group-item checkbox">
-            <div class="row">
-              <div class="col-md-1 col-xs-1 col-lg-1 col-sm-1 checkbox">
-                <label><input type="checkbox" value="" class=""></label>
-              </div>
-              <div class="col-md-10 col-xs-10 col-lg-10 col-sm-10 task-text">
-                Second item
-              </div>
-              <div class="col-md-1 col-xs-1 col-lg-1 col-sm-1 delete-icon-area">
-                <a class="" href="/"><i class="delete-icon glyphicon glyphicon-trash"></i></a>
-              </div>
-            </div>
-          </li>
-          <li class="list-group-item checkbox">
-            <div class="row">
-              <div class="col-md-1 col-xs-1 col-lg-1 col-sm-1 checkbox">
-                <label><input type="checkbox" value="" class=""></label>
-              </div>
-              <div class="col-md-10 col-xs-10 col-lg-10 col-sm-10 task-text">
-                Third item
-              </div>
-              <div class="col-md-1 col-xs-1 col-lg-1 col-sm-1 delete-icon-area">
-                <a class="" href="/"><i class="delete-icon glyphicon glyphicon-trash"></i></a>
-              </div>
-            </div>
-          </li>
-        </ul>
+    <main class="card" id="app" aria-labelledby="list-heading">
+      <h2 id="list-heading" class="sr-only">Your tasks</h2>
+
+      <form class="composer" id="composer" autocomplete="off">
+        <label for="new-title" class="sr-only">New task</label>
+        <input id="new-title" name="title" type="text" placeholder="What needs doing?" maxlength="280" enterkeyhint="done" />
+        <button type="submit" class="add-btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg>
+          <span>Add</span>
+        </button>
+      </form>
+
+      <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+      <div class="toolbar">
+        <label class="toggle-all">
+          <input type="checkbox" id="toggle-all" class="check" />
+          <span>Mark all done</span>
+        </label>
+        <div class="filters" role="group" aria-label="Show">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="active" aria-pressed="false">Active</button>
+          <button type="button" data-filter="done" aria-pressed="false">Done</button>
+        </div>
       </div>
 
-      <div class="col-md-2 col-xs-2 col-lg-2 col-sm-2"></div>
+      <ul class="list" id="list" aria-label="Tasks"></ul>
+      <p class="empty" id="empty" hidden></p>
+
+      <div class="card-foot">
+        <p id="count" class="count">0 tasks left</p>
+        <button type="button" class="link-btn" id="clear-done">Clear completed</button>
+      </div>
+    </main>
+
+    <p class="hints" id="reorder-help">
+      Reorder by dragging the grip, or focus it and use <kbd>↑</kbd> <kbd>↓</kbd>.
+      <span class="hint-extra"><kbd>/</kbd> new task · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo delete</span>
+    </p>
+
+    <div class="toast" id="toast" hidden>
+      <p id="toast-text"></p>
+      <button type="button" class="toast-undo" id="toast-undo">Undo</button>
+      <button type="button" class="icon-btn toast-close" id="toast-close" aria-label="Dismiss">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
     </div>
 
-  </div><!-- /.container -->
+    <div class="sr-only" id="live" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
-  <script src="dist/scripts.js"></script>
-</body>
+    <footer class="site-foot">
+      <p>
+        Originally built in 2019, rebuilt in 2026 by
+        <a href="https://www.citronred.com/">John Diaz · Citron Red</a>.
+        <a href="https://github.com/Thebohemiangeek/TodoList">Source on GitHub</a>.
+      </p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>
